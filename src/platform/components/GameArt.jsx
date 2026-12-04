@@ -24,6 +24,8 @@ export default function GameArt({ art }) {
       return <NaipesArt felt="#2f2414" cards={[['1', '#1f4597'], ['1', '#1f6b35'], ['7', '#1f4597']]} matches />;
     case 'mazmorras':
       return <MazmorrasArt />;
+    case 'impostor':
+      return <ImpostorArt />;
     default:
       return null;
   }
@@ -246,6 +248,36 @@ function MazmorrasArt() {
         <rect x="-12" y="10" width="24" height="5" fill="#ffb547" />
         <rect x="-2.5" y="15" width="5" height="14" fill="#5a3a22" />
       </g>
+    </svg>
+  );
+}
+
+/** Una ronda de siluetas con sus palabras; una tiene un signo de pregunta. */
+function ImpostorArt() {
+  const people = [
+    [62, '#e8a33d', 'gato'],
+    [124, '#4fa3d9', 'gato'],
+    [196, '#e2483d', '?'],
+    [258, '#6cc070', 'gato'],
+  ];
+  return (
+    <svg viewBox="0 0 320 180" className="game-art" aria-hidden="true">
+      <rect width="320" height="180" fill="#1a2a3f" />
+      <ellipse cx="160" cy="170" rx="170" ry="34" fill="#22364f" />
+      {people.map(([x, c, w], i) => (
+        <g key={x}>
+          <g transform={`translate(${x - 26} ${i === 2 ? 22 : 30})`}>
+            <rect width="52" height="26" rx="8" fill={i === 2 ? '#e2483d' : '#f3ead2'} />
+            <path d="M18 26 l6 9 l4 -9 z" fill={i === 2 ? '#e2483d' : '#f3ead2'} />
+            <text x="26" y="18" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize={i === 2 ? 18 : 13} fill={i === 2 ? '#fff' : '#26211a'}>
+              {w}
+            </text>
+          </g>
+          <circle cx={x} cy={i === 2 ? 92 : 98} r="17" fill={c} />
+          <path d={`M${x - 30} 160 q30 -62 60 0 z`} fill={c} />
+          {i === 2 && <rect x={x - 14} y="86" width="28" height="9" rx="4" fill="#1a2a3f" opacity="0.85" />}
+        </g>
+      ))}
     </svg>
   );
 }

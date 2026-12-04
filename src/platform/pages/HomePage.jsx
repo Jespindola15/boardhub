@@ -15,14 +15,17 @@ const STEPS = [
 
 const players = (g) => (g.players.min === g.players.max ? `${g.players.min}` : `${g.players.min} a ${g.players.max}`);
 
-/** Naipes repartidos en tres filas sueltas: posición, giro y orden de reparto de cada uno. */
-const TILT = [-7, 4, -3, 6, -5, 3, -4, 7, -2];
-const NUDGE = [[-6, 8], [4, -6], [10, 4], [-8, -4], [6, 10], [-4, -8], [8, 6], [-10, 2], [4, -4]];
-function deal(i) {
-  const col = i % 3;
-  const row = Math.floor(i / 3);
+/** Naipes repartidos en tres filas sueltas (4, 3 y 3): posición, giro y orden de reparto de cada uno. */
+const TILT = [-7, 4, -3, 6, -5, 3, -4, 7, -2, 5];
+const NUDGE = [[-6, 8], [4, -6], [10, 4], [-8, -4], [6, 10], [-4, -8], [8, 6], [-10, 2], [4, -4], [-6, 6]];
+function deal(i, n) {
+  const rows = [Math.ceil(n / 3), Math.ceil((n - Math.ceil(n / 3)) / 2)];
+  rows.push(n - rows[0] - rows[1]);
+  let row = 0;
+  let col = i;
+  while (col >= rows[row]) col -= rows[row++];
   const [dx, dy] = NUDGE[i % NUDGE.length];
-  return { '--x': `${(col - 1) * 200 + dx}px`, '--y': `${(row - 1) * 150 + dy}px`, '--r': `${TILT[i % TILT.length]}deg`, '--i': i, zIndex: i };
+  return { '--x': `${(col - (rows[row] - 1) / 2) * 172 + dx}px`, '--y': `${(row - 1) * 150 + dy}px`, '--r': `${TILT[i % TILT.length]}deg`, '--i': i, zIndex: i };
 }
 
 export default function HomePage() {
@@ -51,7 +54,7 @@ export default function HomePage() {
           </div>
           <div className="cafe-spread" aria-label="Juegos disponibles">
             {games.map((g, i) => (
-              <button key={g.slug} type="button" className="cafe-spread__card paper" style={deal(i)} onClick={() => navigate(`/juegos/${g.slug}`)}>
+              <button key={g.slug} type="button" className="cafe-spread__card paper" style={deal(i, games.length)} onClick={() => navigate(`/juegos/${g.slug}`)}>
                 <span className="cafe-spread__body">
                   <span className="cafe-spread__name">{g.name}</span>
                   <span className="cafe-spread__meta">{g.basedOn ?? `${players(g)} jugadores`}</span>

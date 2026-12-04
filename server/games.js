@@ -11,6 +11,7 @@ import { definition as rutas } from '../src/games/rutas/engine/index.js';
 import { definition as colonias } from '../src/games/colonias/engine/index.js';
 import { definition as misterio } from '../src/games/misterio/engine/index.js';
 import { definition as mazmorras } from '../src/games/mazmorras/engine/index.js';
+import { definition as impostor } from '../src/games/impostor/engine/index.js';
 
 export const GAMES = {
   [magnate.id]: magnate,
@@ -22,4 +23,5 @@ export const GAMES = {
   [colonias.id]: colonias,
   [misterio.id]: misterio,
   [mazmorras.id]: mazmorras,
+  [impostor.id]: impostor,
 };

@@ -166,7 +166,7 @@
 /* Los juegos repartidos sobre el paño: tres filas sueltas, el nombre arriba como en un naipe */
 .cafe-spread { position: relative; height: 520px; }
 .cafe-spread__card {
-  position: absolute; left: 50%; top: 50%; width: 184px; height: 196px; margin: -98px 0 0 -92px;
+  position: absolute; left: 50%; top: 50%; width: 168px; height: 190px; margin: -95px 0 0 -84px;
   transform: translate(var(--x), var(--y)) rotate(var(--r));
   display: flex; flex-direction: column; overflow: hidden; padding: 0; cursor: pointer; text-align: left;
   transition: transform 0.35s var(--ease), box-shadow 0.35s;
@@ -465,3 +465,6 @@
 .cafe-open-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .cafe-capacity { font-size: 15px; color: var(--cafe-ink-2); }
 .cafe-capacity.is-full { color: var(--cafe-brick); font-weight: 700; }
+
+/* Números de altura uniforme (Alegreya usa cifras antiguas por defecto: el 0 parece una o). */
+.cafe, .paper, .wood, .cafe-stage { font-variant-numeric: lining-nums; }
